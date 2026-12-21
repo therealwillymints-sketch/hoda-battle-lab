@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HoDA • Battle Lab</title><link rel="stylesheet" href="style.css"><script src="lab.js" defer></script></head>
+<body>
+<header><div class="mast">
+<svg class="logo" viewBox="0 0 48 56" aria-hidden="true"><path fill="#efc47e" d="M24 1 6 12v15l5 13 13 14 13-14 5-13V12zm0 3L39 14v12l-5 13-10 11-10-11-5-13V14z" fill-rule="evenodd"/><path fill="#efc47e" d="m24 8 7 9 14-7-9 16-9 3 6-6-9-7-9 7 6 6-9-3-9-16 14 7zm0 13 3 4-3 20-3-20zm-12 8 7 4 2 8-6-6zm24 0-7 4-2 8 6-6z"/></svg>
+<div class="brand"><div class="eyebrow">Heroes of Dragon Age</div>Battle Lab</div><div class="grow"></div>
+<button id="roster">Import roster</button><input hidden type="file" id="file" accept=".json">
+<button id="history" class="ghost">History</button><button id="updates" class="ghost">Game data</button><button id="appUpdates" class="ghost" hidden>App updates</button>
+</div></header>
+<main>
+<nav id="modes" aria-label="Simulation modes"></nav>
+<div class="columns">
+<aside class="panel"><form id="setup">
+<fieldset id="inputs" disabled>
+<div class="section stack"><h1 id="modeTitle">Team search</h1><p class="hint" id="help"></p>
+<div class="grid"><label class="full">Total battles<input id="battles" required type="number" step="2" min="2" max="1000000000" value="100000"></label>
+<label>CPU workers<input type="number" min="1" max="64" id="workers" required value="8"></label><label>Random seed<input type="number" min="1" max="2147483647" id="seed" required value="2026"></label></div>
+</div>
+<div id="poolControls" class="section stack">
+<h3>Candidate pool</h3>
+<label>Source<select id="source"><option value="all">Full catalogue</option><option value="mine" disabled>My roster</option><option value="saved" disabled hidden>Saved candidate pool</option></select></label>
+<div class="grid"><label>Border rarity<select id="rarity"><option value="">All rarities</option><option value="bronze">Common + Uncommon</option></select></label>
+<label>Faction<select id="faction"><option value="">All factions</option></select></label></div>
+<label>Group<select id="group"><option value="">All groups</option></select></label>
+<div><label class="check"><input type="checkbox" id="duplicates" checked>Allow duplicate heroes</label>
+<label class="check"><input type="checkbox" id="distinct">No shared regulars across results</label>
+<label class="check"><input type="checkbox" id="screen" checked>Exclude weaker kits</label></div>
+<p class="hint" id="count"></p>
+</div>
+<div id="squadA" class="section stack"><h3>Team A</h3><div class="grid tight" id="a"></div></div>
+<div id="squadB" class="section stack"><h3>Opponent</h3><div class="grid tight" id="b"></div></div>
+<div id="bossBox" class="section stack"><h3>Boss encounter</h3><div id="bossPick"></div><div class="grid">
+<label>Boss health<input id="hp" type="number" min="1" max="2000000000" value="1120029825" required></label>
+<label>Boss power<input id="power" type="number" min="1" max="10000000" value="6192" required></label>
+<label>Damage goal<input id="target" type="number" min="1" max="2000000000" value="6000000" required></label>
+<label>Round limit<input id="rounds" type="number" min="1" max="10" value="10" required></label>
+</div><label class="check"><input id="immune" type="checkbox">Immune to stuns and slows</label></div>
+<details id="buffBox"><summary>Event bonuses</summary><div class="section stack">
+<label>Apply to<select id="buff"><option value="">No bonus</option><option>All</option></select></label>
+<div class="grid"><label>Extra power (%)<input type="number" id="powerPct" value="0" min="0" max="1000" required></label><label>Extra health (%)<input type="number" id="healthPct" value="0" min="0" max="1000" required></label></div><p class="hint" id="buffHelp"></p></div></details>
+</fieldset>
+<div class="runbar"><button id="start" class="primary grow" type="submit" disabled>Run simulation</button></div>
+</form></aside>
+<section class="stack">
+<div class="panel overview section"><canvas id="land" aria-hidden="true"></canvas>
+<div class="flex spread wrap"><div class="status" id="status" role="status">Connecting</div><div class="flex"><button type="button" id="pause" hidden>Pause</button><button type="button" id="stop" hidden>Stop</button></div></div>
+<div class="stats"><div><small>Battles completed</small><b id="done">0</b></div><div><small>Battles / sec</small><b id="rate">—</b></div><div><small>Time left</small><b id="eta">—</b></div></div>
+<div class="track"><div id="progress"></div></div><div class="flex spread"><small id="total"></small><small id="percent">0%</small></div>
+</div>
+<p class="error" role="alert" id="error" hidden></p>
+<div class="panel">
+<div class="section stack tight"><div class="flex spread wrap"><h2 id="resultTitle">Live rankings</h2><div class="flex wrap"><button id="backRankings" hidden>← Back to rankings</button><button id="export" disabled>Export CSV</button></div></div><p class="hint" id="resultHelp"></p><div id="counterTarget" class="counter-target" hidden></div></div>
+<div id="rows"></div>
+</div>
+<div class="flex spread wrap"><p id="version" class="hint"></p><p class="hint">Maxed builds · Empty gear and runes</p></div>
+</section></div>
+</main>
+<dialog id="dialog"><div class="dialogtop flex spread"><h2 id="dialogTitle"></h2><button class="ghost" id="close">Close ×</button></div><div id="dialogBody" class="section stack"></div></dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>

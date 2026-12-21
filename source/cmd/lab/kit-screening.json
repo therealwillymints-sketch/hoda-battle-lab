@@ -1,0 +1,954 @@
+{
+  "scope": "Unrestricted maximum-progression PvP with the saved Reborn rules.",
+  "user_preference": "Use common-sense kit screening before future simulation searches. Exclude obviously weak combat kits and concentrate testing on credible competitors.",
+  "decision_basis": "Qualitative kit assessment. Exclusion is a search-efficiency decision.",
+  "preserve": [
+    "Stacking team buffs",
+    "Attack-triggered or hit-triggered support",
+    "Meaningful faction or group support",
+    "Immunities, special targeting and specialised counter mechanics",
+    "Previously competitive measured finalists"
+  ],
+  "excluded_ids": [
+    "UNIT_APOSTATEWANDERER",
+    "UNIT_KIRKWALLGUARD",
+    "UNIT_COTERIETHUG",
+    "UNIT_ELFAPOSTATE",
+    "UNIT_CARTATHUG",
+    "UNIT_CROWASSASSIN",
+    "UNIT_SILENTSISTER",
+    "UNIT_CARTAASSASSIN",
+    "UNIT_SHARPSHIGHWAYMAN",
+    "UNIT_HURLOCKGRUNT",
+    "UNIT_BLACKSTONEIRREGULAR",
+    "UNIT_CARTASMUGGLER",
+    "UNIT_TEVINTERWARRIOR",
+    "UNIT_ELFBANDIT",
+    "UNIT_WEREWOLF",
+    "UNIT_DEVOURINGSKELETON",
+    "UNIT_HURLOCKBOLTER",
+    "UNIT_SKELETONARCHER",
+    "UNIT_SKELETONMAGE",
+    "UNIT_TEMPLARRECRUIT",
+    "UNIT_TEMPLARARCHER",
+    "UNIT_CIRCLEAPPRENTICE",
+    "UNIT_BLIGHTEDWEREWOLF",
+    "UNIT_LEGIONNAIRESCOUT",
+    "UNIT_LEGIONNAIREWARRIOR",
+    "UNIT_FERELDANASHWARRIOR",
+    "UNIT_ENRAGEDSPIRIT",
+    "UNIT_NUG",
+    "UNIT_WOLF",
+    "UNIT_GHAST",
+    "UNIT_SHRIEK",
+    "UNIT_SHADE",
+    "UNIT_COMMONWHITEWISP",
+    "UNIT_UNCOMMONWHITEWISP",
+    "UNIT_RAREWHITEWISP",
+    "UNIT_EPICWHITEWISP",
+    "UNIT_LEGENDARYWHITEWISP",
+    "UNIT_COMMONREDWISP",
+    "UNIT_UNCOMMONREDWISP",
+    "UNIT_RAREREDWISP",
+    "UNIT_EPICREDWISP",
+    "UNIT_LEGENDARYREDWISP",
+    "UNIT_COMMONBLACKWISP",
+    "UNIT_UNCOMMONBLACKWISP",
+    "UNIT_RAREBLACKWISP",
+    "UNIT_EPICBLACKWISP",
+    "UNIT_LEGENDARYBLACKWISP",
+    "UNIT_COMMONBLUEWISP",
+    "UNIT_UNCOMMONBLUEWISP",
+    "UNIT_RAREBLUEWISP",
+    "UNIT_EPICBLUEWISP",
+    "UNIT_LEGENDARYBLUEWISP",
+    "UNIT_LEGENDARYGIANTWISP",
+    "UNIT_EPICGIANTWISP",
+    "UNIT_RAREGIANTWISP",
+    "UNIT_UNCOMMONGIANTWISP",
+    "UNIT_COMMONGIANTWISP",
+    "UNIT_RAREWHITEBLUEWISP",
+    "UNIT_EPICWHITEBLUEWISP",
+    "UNIT_LEGENDARYWHITEBLUEWISP",
+    "UNIT_RAREBLUEREDWISP",
+    "UNIT_EPICBLUEREDWISP",
+    "UNIT_LEGENDARYBLUEREDWISP",
+    "UNIT_RAREBLUEBLACKWISP",
+    "UNIT_EPICBLUEBLACKWISP",
+    "UNIT_LEGENDARYBLUEBLACKWISP",
+    "UNIT_RAREWHITEREDWISP",
+    "UNIT_EPICWHITEREDWISP",
+    "UNIT_LEGENDARYWHITEREDWISP",
+    "UNIT_RAREWHITEBLACKWISP",
+    "UNIT_EPICWHITEBLACKWISP",
+    "UNIT_LEGENDARYWHITEBLACKWISP",
+    "UNIT_RAREREDBLACKWISP",
+    "UNIT_EPICREDBLACKWISP",
+    "UNIT_LEGENDARYREDBLACKWISP",
+    "UNIT_MYTHICREDWISP",
+    "UNIT_MYTHICBLUEWISP",
+    "UNIT_MYTHICBLACKWISP",
+    "UNIT_MYTHICWHITEWISP",
+    "UNIT_MYTHICGIANTWISP",
+    "UNIT_MYTHICREDBLACKWISP",
+    "UNIT_MYTHICWHITEBLACKWISP",
+    "UNIT_MYTHICWHITEREDWISP",
+    "UNIT_MYTHICBLUEBLACKWISP",
+    "UNIT_MYTHICBLUEREDWISP",
+    "UNIT_MYTHICWHITEBLUEWISP",
+    "UNIT_MYTHICPRESTIGEWISP",
+    "UNIT_ELVENMAGE",
+    "UNIT_FERELDANKNIGHT",
+    "UNIT_DWARVENWARRIOR",
+    "UNIT_TEVINTERSLAVER",
+    "UNIT_DALISHWARRIOR",
+    "UNIT_FERELDANINFANTRY",
+    "UNIT_DALISHMAGE",
+    "UNIT_COTERIETHIEF",
+    "UNIT_DALISHHUNTER",
+    "UNIT_CHARREDSYLVAN",
+    "UNIT_OGRE",
+    "UNIT_DARKSPAWNEMISSARY",
+    "UNIT_GENLOCKBRUTE",
+    "UNIT_ASHAAD",
+    "UNIT_KARASHOK",
+    "UNIT_TAL-VASHOTHMARAUDER",
+    "UNIT_TEMPLARASSASSIN",
+    "UNIT_DEVOURINGCORPSE",
+    "UNIT_CORRUPTEDSPIDER",
+    "UNIT_MABARI",
+    "UNIT_BEAR",
+    "UNIT_SYLVAN",
+    "UNIT_GENLOCKASSASSIN",
+    "UNIT_HURLOCKEMISSARY",
+    "UNIT_VELGHAST",
+    "UNIT_ELFBARD",
+    "UNIT_GIANTCORRUPTEDSPIDER",
+    "UNIT_CHASINDWILDER",
+    "UNIT_HALLA",
+    "UNIT_FERELDANBANN",
+    "UNIT_RIFTWRAITH",
+    "UNIT_AVVARBARBARIAN",
+    "UNIT_ABOMINATION",
+    "UNIT_REVENANT",
+    "UNIT_TAL-VASHOTHBERSERKER",
+    "UNIT_DALISHSOLISWARRIOR",
+    "UNIT_GENLOCKALPHA",
+    "UNIT_STEN",
+    "UNIT_ZATHRIAN",
+    "UNIT_NOBLENUG",
+    "UNIT_FREEMARCHER",
+    "UNIT_FENNEC",
+    "UNIT_CORRUPTEDSPIDERLING",
+    "UNIT_CULTISTASSASSIN",
+    "UNIT_CULTISTMAGE",
+    "UNIT_PLAIDEWEAVEVIVIENNE",
+    "UNIT_WHITENUGLYSWEATER",
+    "UNIT_REDNUGLYSWEATER",
+    "UNIT_BLACKNUGLYSWEATER",
+    "UNIT_FERELDANARL",
+    "UNIT_SLAVEFENRIS",
+    "UNIT_KNIGHTCOMMANDERGREAGOIR",
+    "UNIT_MAGENUG",
+    "UNIT_CIRCLESENIORENCHANTER",
+    "UNIT_PRIDEABOMINATION",
+    "UNIT_SLOTHABOMINATION",
+    "UNIT_SHAHWYRD",
+    "UNIT_ARMOREDOGRE",
+    "UNIT_OGRECOMMANDER",
+    "UNIT_ARCANEHORROR",
+    "UNIT_HUNGERDEMON",
+    "UNIT_SLOTHDEMON",
+    "UNIT_BERESKARN"
+  ],
+  "excluded": [
+    {
+      "id": "UNIT_APOSTATEWANDERER",
+      "name": "Apostate Wanderer",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_KIRKWALLGUARD",
+      "name": "Kirkwall Guard",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_COTERIETHUG",
+      "name": "Coterie Thug",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_ELFAPOSTATE",
+      "name": "Elf Apostate",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_CARTATHUG",
+      "name": "Carta Thug",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_CROWASSASSIN",
+      "name": "Crow Assassin",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_SILENTSISTER",
+      "name": "Silent Sister",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_CARTAASSASSIN",
+      "name": "Carta Assassin",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_SHARPSHIGHWAYMAN",
+      "name": "Sharps Highwayman",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_HURLOCKGRUNT",
+      "name": "Hurlock Grunt",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_BLACKSTONEIRREGULAR",
+      "name": "Blackstone Irregular",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_CARTASMUGGLER",
+      "name": "Carta Smuggler",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_TEVINTERWARRIOR",
+      "name": "Tevinter Warrior",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_ELFBANDIT",
+      "name": "Elf Bandit",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_WEREWOLF",
+      "name": "Werewolf",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_DEVOURINGSKELETON",
+      "name": "Devouring Skeleton",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_HURLOCKBOLTER",
+      "name": "Hurlock Bolter",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_SKELETONARCHER",
+      "name": "Skeleton Archer",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_SKELETONMAGE",
+      "name": "Skeleton Mage",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_TEMPLARRECRUIT",
+      "name": "Templar Recruit",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_TEMPLARARCHER",
+      "name": "Templar Archer",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_CIRCLEAPPRENTICE",
+      "name": "Circle Apprentice",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_BLIGHTEDWEREWOLF",
+      "name": "Blighted Werewolf",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_LEGIONNAIRESCOUT",
+      "name": "Legionnaire Scout",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_LEGIONNAIREWARRIOR",
+      "name": "Legionnaire Warrior",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_FERELDANASHWARRIOR",
+      "name": "Fereldan Ash Warrior",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_ENRAGEDSPIRIT",
+      "name": "Enraged Spirit",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_NUG",
+      "name": "Nug",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_WOLF",
+      "name": "Wolf",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_GHAST",
+      "name": "Ghast",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_SHRIEK",
+      "name": "Shriek",
+      "reason": "Basic attack kit with limited self-only defence or growth, outclassed by multifunctional endgame combatants."
+    },
+    {
+      "id": "UNIT_SHADE",
+      "name": "Shade",
+      "reason": "Basic low-stat attack kit with no substantial team support, repeated attacks, or distinctive high-end counter role."
+    },
+    {
+      "id": "UNIT_COMMONWHITEWISP",
+      "name": "Common White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_UNCOMMONWHITEWISP",
+      "name": "Uncommon White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREWHITEWISP",
+      "name": "Rare White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICWHITEWISP",
+      "name": "Epic White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYWHITEWISP",
+      "name": "Legendary White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_COMMONREDWISP",
+      "name": "Common Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_UNCOMMONREDWISP",
+      "name": "Uncommon Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREREDWISP",
+      "name": "Rare Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICREDWISP",
+      "name": "Epic Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYREDWISP",
+      "name": "Legendary Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_COMMONBLACKWISP",
+      "name": "Common Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_UNCOMMONBLACKWISP",
+      "name": "Uncommon Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREBLACKWISP",
+      "name": "Rare Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICBLACKWISP",
+      "name": "Epic Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYBLACKWISP",
+      "name": "Legendary Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_COMMONBLUEWISP",
+      "name": "Common Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_UNCOMMONBLUEWISP",
+      "name": "Uncommon Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREBLUEWISP",
+      "name": "Rare Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICBLUEWISP",
+      "name": "Epic Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYBLUEWISP",
+      "name": "Legendary Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYGIANTWISP",
+      "name": "Legendary Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICGIANTWISP",
+      "name": "Epic Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREGIANTWISP",
+      "name": "Rare Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_UNCOMMONGIANTWISP",
+      "name": "Uncommon Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_COMMONGIANTWISP",
+      "name": "Common Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREWHITEBLUEWISP",
+      "name": "Rare White Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICWHITEBLUEWISP",
+      "name": "Epic White Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYWHITEBLUEWISP",
+      "name": "Legendary White Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREBLUEREDWISP",
+      "name": "Rare Blue Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICBLUEREDWISP",
+      "name": "Epic Blue Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYBLUEREDWISP",
+      "name": "Legendary Blue Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREBLUEBLACKWISP",
+      "name": "Rare Blue Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICBLUEBLACKWISP",
+      "name": "Epic Blue Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYBLUEBLACKWISP",
+      "name": "Legendary Blue Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREWHITEREDWISP",
+      "name": "Rare White Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICWHITEREDWISP",
+      "name": "Epic White Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYWHITEREDWISP",
+      "name": "Legendary White Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREWHITEBLACKWISP",
+      "name": "Rare White Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICWHITEBLACKWISP",
+      "name": "Epic White Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYWHITEBLACKWISP",
+      "name": "Legendary White Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_RAREREDBLACKWISP",
+      "name": "Rare Red Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_EPICREDBLACKWISP",
+      "name": "Epic Red Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_LEGENDARYREDBLACKWISP",
+      "name": "Legendary Red Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICREDWISP",
+      "name": "Mythic Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICBLUEWISP",
+      "name": "Mythic Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICBLACKWISP",
+      "name": "Mythic Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICWHITEWISP",
+      "name": "Mythic White Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICGIANTWISP",
+      "name": "Mythic Giant Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICREDBLACKWISP",
+      "name": "Mythic Red Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICWHITEBLACKWISP",
+      "name": "Mythic White Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICWHITEREDWISP",
+      "name": "Mythic White Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICBLUEBLACKWISP",
+      "name": "Mythic Blue Black Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICBLUEREDWISP",
+      "name": "Mythic Blue Red Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICWHITEBLUEWISP",
+      "name": "Mythic White Blue Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_MYTHICPRESTIGEWISP",
+      "name": "Mythic Prestige Wisp",
+      "reason": "Consumable wisp with negligible normal combat contribution."
+    },
+    {
+      "id": "UNIT_ELVENMAGE",
+      "name": "Elven Mage",
+      "reason": "Single-target slow and only 15% team stun resistance. Strong endgame supports combine substantially more protection and control."
+    },
+    {
+      "id": "UNIT_FERELDANKNIGHT",
+      "name": "Fereldan Knight",
+      "reason": "Single-target stun and 50% Defender redirection of co-targeted allies. Its limited damage and sparse broader support are outclassed for the main unrestricted pool."
+    },
+    {
+      "id": "UNIT_DWARVENWARRIOR",
+      "name": "Dwarven Warrior",
+      "reason": "Slow single-target attacker with self power gain and only 10% team damage resistance."
+    },
+    {
+      "id": "UNIT_TEVINTERSLAVER",
+      "name": "Tevinter Slaver",
+      "reason": "Basic all-target damage with modest self-healing and self-only growth. Lacks substantial party support."
+    },
+    {
+      "id": "UNIT_DALISHWARRIOR",
+      "name": "Dalish Warrior",
+      "reason": "Basic single-target self-buffing attacker with a limited 25% Elf stat aura."
+    },
+    {
+      "id": "UNIT_FERELDANINFANTRY",
+      "name": "Fereldan Infantry",
+      "reason": "Single-target slow and only 5% team damage resistance."
+    },
+    {
+      "id": "UNIT_DALISHMAGE",
+      "name": "Dalish Mage",
+      "reason": "One ordinary attack with limited Elf power and damage-resistance buffs."
+    },
+    {
+      "id": "UNIT_COTERIETHIEF",
+      "name": "Coterie Thief",
+      "reason": "One ordinary attack and 20% Outlaw damage resistance. Stronger supports provide broader protection and additional effects."
+    },
+    {
+      "id": "UNIT_DALISHHUNTER",
+      "name": "Dalish Hunter",
+      "reason": "Single-target slow with personal power growth. Little contribution to a maximum-progression endgame squad."
+    },
+    {
+      "id": "UNIT_CHARREDSYLVAN",
+      "name": "Charred Sylvan",
+      "reason": "Slow row attacker with modest stun protection and slow resistance. No substantial offensive or healing contribution."
+    },
+    {
+      "id": "UNIT_OGRE",
+      "name": "Ogre",
+      "reason": "Slow row attack, 25% stun chance and a simple 35% power aura. Outclassed by multifunctional giants."
+    },
+    {
+      "id": "UNIT_DARKSPAWNEMISSARY",
+      "name": "Darkspawn Emissary",
+      "reason": "Slow single-target slow specialist with only 10% Blighted damage resistance."
+    },
+    {
+      "id": "UNIT_GENLOCKBRUTE",
+      "name": "Genlock Brute",
+      "reason": "Slow row attacker with a low stun chance and personal power-drain immunity. Thin team contribution."
+    },
+    {
+      "id": "UNIT_ASHAAD",
+      "name": "Ashaad",
+      "reason": "Ordinary column damage and personal slow immunity. No substantial party support."
+    },
+    {
+      "id": "UNIT_KARASHOK",
+      "name": "Karashok",
+      "reason": "One ordinary attack and only 10% team power."
+    },
+    {
+      "id": "UNIT_TAL-VASHOTHMARAUDER",
+      "name": "Tal-Vashoth Marauder",
+      "reason": "Slow ordinary row damage and only 25% team health."
+    },
+    {
+      "id": "UNIT_TEMPLARASSASSIN",
+      "name": "Templar Assassin",
+      "reason": "One ordinary attack and personal stun immunity. No multi-attack, assassination or substantial team support."
+    },
+    {
+      "id": "UNIT_DEVOURINGCORPSE",
+      "name": "Devouring Corpse",
+      "reason": "Single-target damage and limited personal healing and health growth."
+    },
+    {
+      "id": "UNIT_CORRUPTEDSPIDER",
+      "name": "Corrupted Spider",
+      "reason": "One ordinary attack and a 35% Blighted power aura, with little additional utility."
+    },
+    {
+      "id": "UNIT_MABARI",
+      "name": "Mabari",
+      "reason": "One ordinary attack, taunt and a 35% Ferelden health aura. Thin endgame tank kit."
+    },
+    {
+      "id": "UNIT_BEAR",
+      "name": "Bear",
+      "reason": "Slow giant with low-chance row stun and only 10% team power."
+    },
+    {
+      "id": "UNIT_SYLVAN",
+      "name": "Sylvan",
+      "reason": "Slow ordinary row damage and a limited 25% Creature/Demon health aura."
+    },
+    {
+      "id": "UNIT_GENLOCKASSASSIN",
+      "name": "Genlock Assassin",
+      "reason": "Slow row damage, low stun chance and a limited 15% Blighted damage-resistance aura."
+    },
+    {
+      "id": "UNIT_HURLOCKEMISSARY",
+      "name": "Hurlock Emissary",
+      "reason": "Slow column damage and a simple 35% Blighted power aura."
+    },
+    {
+      "id": "UNIT_VELGHAST",
+      "name": "Velghast",
+      "reason": "Slow all-target slow attack and narrow slow resistance, without substantial scaling, healing or stronger control."
+    },
+    {
+      "id": "UNIT_ELFBARD",
+      "name": "Elf Bard",
+      "reason": "Single-target slow and team slow resistance. Broader control and protection are available on stronger supports."
+    },
+    {
+      "id": "UNIT_GIANTCORRUPTEDSPIDER",
+      "name": "Giant Corrupted Spider",
+      "reason": "Slow ordinary row damage and only 10% team power."
+    },
+    {
+      "id": "UNIT_CHASINDWILDER",
+      "name": "Chasind Wilder",
+      "reason": "Slow single-target self-buffing damage dealer with a simple 35% red-faction power aura."
+    },
+    {
+      "id": "UNIT_HALLA",
+      "name": "Halla",
+      "reason": "One ordinary attack and a Creature health aura. Outclassed by richer Creature support kits."
+    },
+    {
+      "id": "UNIT_FERELDANBANN",
+      "name": "Fereldan Bann",
+      "reason": "Single-target stun, personal power growth and a Ferelden health aura. Limited endgame contribution beside stronger faction supports."
+    },
+    {
+      "id": "UNIT_RIFTWRAITH",
+      "name": "Rift Wraith",
+      "reason": "Ordinary column damage, personal anti-Mage damage and limited resistance support."
+    },
+    {
+      "id": "UNIT_AVVARBARBARIAN",
+      "name": "Avvar Barbarian",
+      "reason": "Slow all-target slow attacker with personal power growth and narrow Avvar slow resistance."
+    },
+    {
+      "id": "UNIT_ABOMINATION",
+      "name": "Abomination",
+      "reason": "One ordinary attack, conditional personal power growth and resistance limited to Warrior damage."
+    },
+    {
+      "id": "UNIT_REVENANT",
+      "name": "Revenant",
+      "reason": "Ordinary row damage, 50% Defender redirection and personal anti-Mage/Templar damage. The narrow attack and support package is outclassed for the main unrestricted pool."
+    },
+    {
+      "id": "UNIT_TAL-VASHOTHBERSERKER",
+      "name": "Tal-Vashoth Berserker",
+      "reason": "Slow single-target self-buffing attack with a limited 25% Outlaw health/power aura."
+    },
+    {
+      "id": "UNIT_DALISHSOLISWARRIOR",
+      "name": "Dalish Solis Warrior",
+      "reason": "Single-target self-buffing attacker with back-row targeting and a limited 25% Elf stat aura."
+    },
+    {
+      "id": "UNIT_GENLOCKALPHA",
+      "name": "Genlock Alpha",
+      "reason": "Both fill a normal-speed Blighted Warrior slot. Genlock Alpha has one ordinary attack and +35% Blighted health/power. Hurlock Vanguard has higher bare power and health, a 50% levy attack, +60% Blighted health/power, +15% critical chance for Blighted, team health/power on its turn, Defender and attack-driven team power. Genlock Alpha offers too little for this role.",
+      "alternative": "UNIT_HURLOCKVANGUARD"
+    },
+    {
+      "id": "UNIT_STEN",
+      "name": "Sten",
+      "reason": "Sten is slow, has one ordinary all-target attack and +25% Qunari stats and stun/slow resistance. Tamassran is quick and brings all-enemy 40% power drain, team power grants, a 25% damage mark, stronger Qunari power/stun protection and death-triggered support. Sten has more bare health, but lacks the control and recurring team value to justify the slot.",
+      "alternative": "UNIT_TAMASSRAN"
+    },
+    {
+      "id": "UNIT_ZATHRIAN",
+      "name": "Zathrian",
+      "reason": "A single column attack with slow and a small stun chance supports +50% Elf power and only +15% team stun resistance. Merrill gives +50% Elf health and power, +50% team stun resistance, all-enemy 50% power drain, an additional stunning hit and team critical chance. Zathrian has higher bare power, but a much weaker support and control package.",
+      "alternative": "UNIT_MERRILL"
+    },
+    {
+      "id": "UNIT_NOBLENUG",
+      "name": "Noble Nug",
+      "reason": "Noble Nug supplies +25% Nobility stats, a basic column attack and self-healing. Duke Remache has higher bare power and health, +35% stats to Nobility/Orlesian, levy, team power, Nobility critical chance, Defender, reactive Nobility power, death-triggered healing and enemy power reduction. Nug/Ferelden group membership remains a difference, but the unrestricted support slot is strongly outclassed.",
+      "alternative": "UNIT_DUKEREMACHEDELYDES"
+    },
+    {
+      "id": "UNIT_FREEMARCHER",
+      "name": "Freemarcher",
+      "reason": "Freemarcher is slow, with 1,298 bare power, a single row attack, self-only power growth and a +25% Warrior stat aura. Hakkonite Defender is also slow but attacks twice, actively grants all allies health and power, supplies resistance support, Defender and team power when hit. Freemarcher's modest aura does not compensate for its weak attack and limited team interaction.",
+      "alternative": "UNIT_HAKKONITEDEFENDER"
+    },
+    {
+      "id": "UNIT_FENNEC",
+      "name": "Fennec",
+      "reason": "The engine recipe drains 50% power from one target, which is better than the short description suggests. However, ordinary Fennec has only 3,661 bare health, one attack, no stealth and limited Creature power support. Its Nug target preference does not stop Nuggalope's hit reactions. Blighted Fennec brings three attacks, stealth and a mark, giving a more credible route to bypassing reactive defenders.",
+      "alternative": "UNIT_BLIGHTEDFENNEC"
+    },
+    {
+      "id": "UNIT_CORRUPTEDSPIDERLING",
+      "name": "Corrupted Spiderling",
+      "reason": "Only 1,194 bare power and 5,181 bare health support a single-target chance to stun/slow. +35% Blighted power, slow resistance and bonuses to two named allies provide a narrow role. Vanguard supplies stronger broad Blighted stats, much greater health, levy, team critical chance and repeated team power triggers.",
+      "alternative": "UNIT_HURLOCKVANGUARD"
+    },
+    {
+      "id": "UNIT_CULTISTASSASSIN",
+      "name": "Cultist Assassin",
+      "reason": "A quick 50% single-target drain is legitimate control, but the remaining kit is self power on enemy death and slow resistance restricted to Reavers. Leliana is also quick, has more than twice the bare power and health, adds slow/drain and grants all allies 75% power-drain resistance. Cultist Assassin's larger single drain percentage is insufficient compensation for its weak survival and narrow support.",
+      "alternative": "UNIT_LELIANA"
+    },
+    {
+      "id": "UNIT_CULTISTMAGE",
+      "name": "Cultist Mage",
+      "reason": "Cultist Mage has 2,145 bare power, a normal-speed column attack with 50% drain, self power on enemy death and +50% drain resistance restricted to Reavers. Leliana is quick, has 8,009 bare power, stronger universal drain protection and personal damage resistance. The column coverage is a trade-off, but this narrow Reaver support role is too costly for the main unrestricted pool.",
+      "alternative": "UNIT_LELIANA"
+    },
+    {
+      "id": "UNIT_PLAIDEWEAVEVIVIENNE",
+      "name": "Plaideweave Vivienne",
+      "reason": "One row attack with self power gain and a 50% slow chance supports modest split white-health/blue-power auras and anti-Apostate resistance. Divine Vivienne is quick, has higher bare power and health even after her PvP trim, and adds all-target levy, high-probability stun/drain, richer resistance support, ally-attack triggers and enemy resistance reduction. Their aura recipients differ, but Plaideweave lacks a compelling main-pool role.",
+      "alternative": "UNIT_DIVINEVIVIENNE"
+    },
+    {
+      "id": "UNIT_WHITENUGLYSWEATER",
+      "name": "White Nugly Sweater",
+      "reason": "A quick ordinary column attack has no control, drain or healing. Its value is restricted to Nug/Ferelden health and further Nugly Sweater stats. Emerald Graves Nug instead supplies all-enemy drain, a large team heal, Creature damage resistance, reactive healing and enemy power/drain-resistance reduction. The white variant's family aura is too narrow for this unrestricted search.",
+      "alternative": "UNIT_EMERALDGRAVESNUG"
+    },
+    {
+      "id": "UNIT_REDNUGLYSWEATER",
+      "name": "Red Nugly Sweater",
+      "reason": "The recipe gives a single all-target attack and +25% team power, backed by +25% red-faction stats and personal power when hit. Crow is quick, gives +60% power broadly, team stun resistance, repeated power triggers, Rogue/Elf protection, multiple attacks, stun and assassination. Red's health aura and one all-target swing do not offset the much thinner offensive and defensive package.",
+      "alternative": "UNIT_CROWZEVRAN"
+    },
+    {
+      "id": "UNIT_BLACKNUGLYSWEATER",
+      "name": "Black Nugly Sweater",
+      "reason": "The row attack genuinely combines 50% power drain and guaranteed heavy slow, so it is not merely a basic attacker. However, it is slow and has 10,942 bare health with limited Blighted/Nugly health support. Ancient Darkspawn acts at normal speed, has similar power and 26,660 bare health, drains 50% from all enemies, can curse a row and provides much stronger Blighted protection and attack-triggered support.",
+      "alternative": "UNIT_ANCIENTDARKSPAWN"
+    },
+    {
+      "id": "UNIT_FERELDANARL",
+      "name": "Fereldan Arl",
+      "reason": "One ordinary attack with a chance to grant team power and +25% Ferelden stats lacks reliable control or recurring protection. Queen Anora has higher bare power and health at the same speed, a row attack with a repeat chance, team-wide control chances, large Ferelden/Nobility health and resistances, damage resistance and reactive effects.",
+      "alternative": "UNIT_QUEENANORATHEIRIN"
+    },
+    {
+      "id": "UNIT_SLAVEFENRIS",
+      "name": "Slave Fenris",
+      "reason": "A single column attack with a small stun chance and +25% Nobility/Tevinter stats supplies little recurring support. Merrill offers a much more consequential Elf Mage slot through all-target 50% drain, a second stunning attack, team critical chance, substantial Elf stats and stun protection. Slave Fenris's Nobility/Tevinter aura is distinct but too narrow for the main unrestricted search.",
+      "alternative": "UNIT_MERRILL"
+    },
+    {
+      "id": "UNIT_KNIGHTCOMMANDERGREAGOIR",
+      "name": "Knight-Commander Greagoir",
+      "reason": "A single ordinary attack with +50% Templar health and +25% anti-Mage damage is a narrow static support kit. Knight-Captain Cullen has substantially higher bare power and health, a power curse, heavy-slow chance, +50% active team power, team drain/curse protection and power growth when allies are hit. Greagoir's specific Templar health bonus does not justify the missing control and recurring support.",
+      "alternative": "UNIT_KNIGHT-CAPTAINCULLEN"
+    },
+    {
+      "id": "UNIT_MAGENUG",
+      "name": "Mage Nug",
+      "reason": "Mage Nug is slow, with 1,440 bare power, one all-target low-chance stun and +25% Creature stats. Its death reaction only heals itself. Gibbering Horror is quick, attacks repeatedly, has stronger attack-driven scaling, Creature/Demon power/crit support and team healing whenever allies attack. The extra bare health on Mage Nug does not provide comparable team value.",
+      "alternative": "UNIT_GIBBERINGHORROR"
+    },
+    {
+      "id": "UNIT_CIRCLESENIORENCHANTER",
+      "name": "Circle Senior Enchanter",
+      "reason": "A slow row attack with only 25% stun chance, +15% curse resistance and +25% damage against two groups is limited control support. Divine Vivienne has higher bare power, comparable bare health after trimming, quick speed, all-target levy and much stronger stun/drain pressure, plus ally-attack healing and broader relevant protection.",
+      "alternative": "UNIT_DIVINEVIVIENNE"
+    },
+    {
+      "id": "UNIT_PRIDEABOMINATION",
+      "name": "Pride Abomination",
+      "reason": "Its column attack has only a 25% chance to drain 25% power, and a separate 25% chance for self power. +10% team damage resistance and +35% personal anti-Chantry damage provide limited compensation. The Augur supplies two attack stages, levy, power curse, team healing and repeated ally-attack healing/resistance. Pride Abomination has larger bare stats, but lacks a credible support/control advantage.",
+      "alternative": "UNIT_THEAUGUR"
+    },
+    {
+      "id": "UNIT_SLOTHABOMINATION",
+      "name": "Sloth Abomination",
+      "reason": "The kit is one slow all-target attack with only a 25% slow chance, personal power when allies are hit and personal slow immunity. The Augur's row-plus-all sequence, curse, levy and recurring team support offer far more value from a team slot. Personal slow immunity is a useful property, but this kit has little else to build around.",
+      "alternative": "UNIT_THEAUGUR"
+    },
+    {
+      "id": "UNIT_SHAHWYRD",
+      "name": "Shah Wyrd",
+      "reason": "A column attack and self-only 25% power growth accompany narrow Demon and anti-group damage bonuses. It has personal resistance but no team healing, meaningful repeated attacks or recurring ally support. The Augur is a substantially more complete control/support choice; the raw-stat difference alone is insufficient to justify Shah Wyrd's thin team contribution.",
+      "alternative": "UNIT_THEAUGUR"
+    },
+    {
+      "id": "UNIT_ARMOREDOGRE",
+      "name": "Armored Ogre",
+      "reason": "Armored Ogre is slow, has a row attack with only 25% stun and a +35% Blighted stat aura with +25% drain resistance. Risen Ogre is normal-speed and provides greater Blighted health/resistance support, Defender, self healing, power growth when hit and a large team power grant on death. Armored Ogre has more bare health, but its weaker speed and sparse trigger package make it an inefficient Blighted giant slot.",
+      "alternative": "UNIT_RISENOGRE"
+    },
+    {
+      "id": "UNIT_OGRECOMMANDER",
+      "name": "Ogre Commander",
+      "reason": "A slow row attack with only 25% stun, +35% Blighted health, +10% Blighted resistance and self power on enemy death provides limited giant support. Possessed Ogre Commander has greater bare health, all-target stun pressure, Defender, strong Demon stats/damage and self growth. Its group coverage differs, so this is a role comparison. Other retained Blighted giants cover the original faction role more richly.",
+      "alternative": "UNIT_POSSESSEDOGRECOMMANDER"
+    },
+    {
+      "id": "UNIT_ARCANEHORROR",
+      "name": "Arcane Horror",
+      "reason": "Arcane Horror is slow and spends its turn heavily slowing one target. Its Demon/Blood Mage auras and damage-to-self-power conversion do not supply enough broad control or protection. The Dark Theurge's all-target 65% drain, Demon stat support and team death reactions give a substantially more consequential Demon support slot.",
+      "alternative": "UNIT_THEDARKTHEURGE"
+    },
+    {
+      "id": "UNIT_HUNGERDEMON",
+      "name": "Hunger Demon",
+      "reason": "The actual engine recipe is 150% damage to one target, rather than an exceptional burst multiplier, and also inflicts self damage. Normal speed, narrow Demon drain resistance and anti-Spirit damage do little to improve the package. Bartrand's quick triple attack, repeated assassination opportunities and stacking support create much stronger offensive potential. Group and drain-resistance roles differ; this is a main-pool opportunity-cost decision.",
+      "alternative": "UNIT_REDLYRIUMBARTRAND"
+    },
+    {
+      "id": "UNIT_SLOTHDEMON",
+      "name": "Sloth Demon",
+      "reason": "The engine recipe drains only 25% power from one enemy and applies a 10% self power loss. Personal healing on ally death and slow immunity do not make a strong support kit. The Augur brings wider control, curse, levy and repeated team healing/resistance without the same self-drain drawback.",
+      "alternative": "UNIT_THEAUGUR"
+    },
+    {
+      "id": "UNIT_BERESKARN",
+      "name": "Bereskarn",
+      "reason": "Bereskarn has credible bare power but only one ordinary hit, +35% team health/power and personal anti-Creature damage. Wintersend Nuggalope provides stronger starting team stats, row stun, self healing, broad curse protection, taunt-driven team healing, reflection and ally-attack resistance. Bereskarn's higher single-hit power is inadequate compensation for the missing reactive engine.",
+      "alternative": "UNIT_WINTERSENDNUGGALOPE"
+    }
+  ],
+  "review_revision": 3,
+  "restored_specialists": [
+    {
+      "id": "UNIT_SERCAUTHRIEN",
+      "reason": "Reclassify as a specialist benchmark candidate. Its 50% Defender redirects multi-target damage from co-targeted allies; it is not merely personal damage resistance. At maximum progression it also has 3,953 bare power, 13,224 bare health and stun immunity. Its ordinary attack remains a limitation, but the earlier claim of no meaningful party contribution was too strong."
+    },
+    {
+      "id": "UNIT_WINTERSENDNUG",
+      "reason": "Reclassify as a specialist benchmark candidate. This is a regular hero with 3,927 bare power, 12,756 bare health, 25% Defender, power growth when hit and power-drain immunity. The redirection plus immunity and substantial stats merit a focused tank/damage benchmark. A giant comparison alone cannot justify excluding this regular hero."
+    }
+  ]
+}
