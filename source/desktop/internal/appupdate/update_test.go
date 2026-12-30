@@ -30,7 +30,7 @@ func fixture(t *testing.T, extra string) (Manifest, []byte) {
 	}
 	z.Close()
 	h := sha256.Sum256(b.Bytes())
-	return Manifest{"1.4.0", int64(b.Len()), hex.EncodeToString(h[:]), 2, "test"}, b.Bytes()
+	return Manifest{"1.5.0", int64(b.Len()), hex.EncodeToString(h[:]), 2, "test"}, b.Bytes()
 }
 func server(t *testing.T, m Manifest, b []byte) Client {
 	t.Helper()
@@ -38,9 +38,9 @@ func server(t *testing.T, m Manifest, b []byte) Client {
 		switch r.URL.Path {
 		case "/updates/latest.json":
 			json.NewEncoder(w).Encode(m)
-		case "/releases/v1.4.0/part-000":
+		case "/releases/v1.5.0/part-000":
 			w.Write(b[:len(b)/2])
-		case "/releases/v1.4.0/part-001":
+		case "/releases/v1.5.0/part-001":
 			w.Write(b[len(b)/2:])
 		default:
 			http.NotFound(w, r)

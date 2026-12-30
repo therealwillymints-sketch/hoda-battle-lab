@@ -1,0 +1,55 @@
+name: Battle Lab build and test
+on:
+  push:
+    branches: [battle-lab-v1.4]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.4'
+          cache: false
+      - name: Restore pinned desktop source and test fixtures
+        run: |
+          set -euxo pipefail
+          cat releases/v1.3.0/source-[0-9]* > old-source.zip
+          mkdir full
+          unzip -q old-source.zip -d full
+          cp -a source/. full/source/
+          git clone --no-checkout https://github.com/jealous-sound/hoda-custom-backend.git upstream
+          git -C upstream checkout c2aa7160e531d5c7c01f89e7e7d7f7c7352c5283
+          mkdir -p full/source/internal/catalog
+          cp -a upstream/internal/catalog/data full/source/internal/catalog/
+          if [ -d upstream/internal/battle/testdata ]; then cp -a upstream/internal/battle/testdata full/source/internal/battle/; fi
+      - name: Test simulation and desktop
+        run: |
+          set -euxo pipefail
+          cd full/source
+          go test ./internal/battle ./cmd/lab
+          cd desktop
+          go test -mod=vendor ./internal/appupdate .
+      - name: Compile Windows application and source archive
+        run: |
+          set -euxo pipefail
+          mkdir -p dist
+          cd full/source
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 GOAMD64=v3 go build -trimpath -buildvcs=false -ldflags='-s -w' -o ../../dist/BattleLab-Engine.exe ./cmd/lab
+          cd desktop
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 GOAMD64=v3 go build -mod=vendor -trimpath -buildvcs=false -ldflags='-s -w -H=windowsgui' -o ../../../dist/BattleLab.exe .
+          cp vendor/github.com/jchv/go-webview2/webviewloader/sdk/x64/WebView2Loader.dll ../../../dist/
+          cd ../../..
+          (cd dist && zip -q ../application.zip BattleLab.exe BattleLab-Engine.exe WebView2Loader.dll)
+          rm -rf full/source/internal/catalog full/source/internal/battle/testdata
+          (cd full && zip -qr ../source-update.zip .)
+          sha256sum application.zip source-update.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: battle-lab-v1.4
+          path: |
+            application.zip
+            source-update.zip

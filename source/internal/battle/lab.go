@@ -7,14 +7,6 @@ import (
 
 var labSims = sync.Pool{New: func() any { return &sim{actions: make([]Action, 0, 96)} }}
 
-func (d *Data) LabNativeProfiles() {
-	for id, ch := range d.characters {
-		if d.consume[id] != nil {
-			ch.basedOn = ""
-		}
-	}
-}
-
 func (d *Data) LabBossCombatant(id, tier string, slot int) (Combatant, error) {
 	level := d.characters[id].stats[ParseTier(tier)].maxLevel
 	if id == "UNIT_GREATERRAGEDEMON" {
@@ -119,4 +111,20 @@ func (d *Data) LabFight(a, b [SlotCount]Combatant, seed uint32, event *Changer, 
 		}
 	}
 	return false, boss.Rounds, int(min(damage, int64(boss.Health))), nil
+}
+
+// LabConfigure clones a max-build combatant before applying a loadout, so concurrent
+// comparisons never mutate shared hero templates. Stars are ranks 0–15.
+func (d *Data) LabConfigure(base Combatant, items []string, stars int) (Combatant, error) {
+ if base.built == nil || stars < 0 || stars > StarRankMax { return Combatant{}, fmt.Errorf("invalid build or star rank") }
+ h := *base.built
+ for i := 0; i < gearSlotCapacity; i++ { h.gear[i] = nil }
+ if err := d.wearGear(&h, Unit{ID:h.def.id, Gear:items}); err != nil { return Combatant{}, err }
+ if stars > 0 {
+  bonus := StarBonusLevels(stars)
+  for i := range h.stats { h.stats[i].maxLevel += bonus }
+  h.level += bonus
+  if p := d.consume[h.def.id]; p != nil { p.normalize(&h) }
+ }
+ return Combatant{&h}, nil
 }

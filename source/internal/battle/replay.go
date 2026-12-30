@@ -15,6 +15,7 @@ type Unit struct {
 	Level      int            `json:"level"`
 	ConsumeXP  int            `json:"consume_xp,omitempty"`
 	Ascended   bool           `json:"ascended,omitempty"`
+	StarRank   int            `json:"star_rank,omitempty"`
 	Gear       []string       `json:"gear,omitempty"`
 	Fortify    []FortifyChild `json:"fortify,omitempty"`
 }
@@ -117,6 +118,14 @@ type side struct {
 	renown SideRenown
 }
 
+func (u Unit) bonusLevels() int {
+	levels := StarBonusLevels(u.StarRank)
+	if u.Ascended {
+		levels += ascensionBonusLevels
+	}
+	return levels
+}
+
 func (d *Data) buildHero(u Unit, heroBuild bool) (*hero, error) {
 	if u.Slot < 0 || u.Slot >= SlotCount {
 		return nil, fmt.Errorf("unit %s has slot %d", u.ID, u.Slot)
@@ -126,11 +135,11 @@ func (d *Data) buildHero(u Unit, heroBuild bool) (*hero, error) {
 		return nil, fmt.Errorf("unknown unit %s", u.ID)
 	}
 	h := &hero{def: def, rarity: def.rarity, tier: ParseTier(u.Tier), level: max(u.Level, 1), stats: def.stats}
-	if !def.hasTier[h.tier] || def.giant != (u.Slot == GiantSlot) {
+	if !def.hasTier[h.tier] || !def.fitsSlot(u.Slot) {
 		return nil, fmt.Errorf("unit %s cannot stand in slot %d at tier %s", u.ID, u.Slot, u.Tier)
 	}
 	h.recipe = d.recipeFor(def.ability.key, def.ability.mechanics)
-	h.passives = d.passives[def.dataID()]
+	h.passives = d.passives[def.id]
 	h.gear[heroAuraSource] = d.heroAuras[def.id]
 	if err := d.wearGear(h, u); err != nil {
 		return nil, err
@@ -138,12 +147,11 @@ func (d *Data) buildHero(u Unit, heroBuild bool) (*hero, error) {
 	if !heroBuild {
 		return h, nil
 	}
-	if u.Ascended {
-		for t := range h.stats {
-			h.stats[t].maxLevel += ascensionBonusLevels
-		}
+	bonusLevels := u.bonusLevels()
+	for t := range h.stats {
+		h.stats[t].maxLevel += bonusLevels
 	}
-	profile, ok := d.consume[def.dataID()]
+	profile, ok := d.consume[def.id]
 	if !ok {
 		return nil, fmt.Errorf("unit %s has no consume profile", u.ID)
 	}
@@ -200,18 +208,38 @@ func (d *Data) buildSide(s Side, heroBuilds bool) (*side, error) {
 	return built, nil
 }
 
-func (d *Data) Run(r Replay) (Outcome, error) {
+func (d *Data) WithinLimits(u Unit) Unit {
+	if h, err := d.buildHero(u, true); err == nil {
+		u.Level, u.ConsumeXP = h.level, h.consumeXP
+	}
+	return u
+}
+
+func (d *Data) Fields(s Side) bool {
+	_, err := d.buildSide(s, s.HeroBuilds)
+	return err == nil && len(s.Units) > 0
+}
+
+func (d *Data) prepare(r Replay) (*sim, *side, *side, error) {
 	player, err := d.buildSide(r.Player, true)
 	if err != nil {
-		return Outcome{}, fmt.Errorf("player side: %w", err)
+		return nil, nil, nil, fmt.Errorf("player side: %w", err)
 	}
 	enemy, err := d.buildSide(r.Enemy, r.Enemy.HeroBuilds)
 	if err != nil {
-		return Outcome{}, fmt.Errorf("enemy side: %w", err)
+		return nil, nil, nil, fmt.Errorf("enemy side: %w", err)
 	}
 	s := &sim{actions: make([]Action, 0, 256)}
 	if r.StatBudget {
 		s.useStatBudget(d.statBudget)
+	}
+	return s, player, enemy, nil
+}
+
+func (d *Data) Run(r Replay) (Outcome, error) {
+	s, player, enemy, err := d.prepare(r)
+	if err != nil {
+		return Outcome{}, err
 	}
 	if err := s.run(player, enemy, r.Changer, r.Seed); err != nil {
 		return Outcome{}, err
@@ -322,3 +350,4 @@ func (s *sim) digest() string {
 	}
 	return hex.EncodeToString(hash.Sum(nil))
 }
+

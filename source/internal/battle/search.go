@@ -10,8 +10,8 @@ func (d *Data) MaxCombatant(id, tier string, slot int, ascend bool, donors []For
 	if err != nil {
 		return Combatant{}, err
 	}
-	arch := d.consume[h.def.dataID()].archetype
-	profile := d.consume[h.def.dataID()]
+	arch := d.consume[h.def.id].archetype
+	profile := d.consume[h.def.id]
 	for i := range min(FortifySlotCount, profile.unlockedTotal(levelForXP(profile.consumeTable, h.consumeXP), 2)) {
 		best := -1
 		var choice FortifyChild

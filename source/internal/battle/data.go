@@ -18,6 +18,7 @@ const (
 	CampaignRostersFile   = "campaign_rosters.json"
 	NexusRostersFile      = "nexus_rosters.json"
 	NexusGameChangersFile = "nexus_game_changers.json"
+	GauntletRostersFile   = "gauntlet_rosters.json"
 	PvpRulesFile          = "pvp_rules.json"
 	FortifyFile           = "fortify_tables.json"
 )
@@ -36,6 +37,7 @@ type Data struct {
 	campaignRosters  map[rosterKey]Side
 	nexusRosters     map[rosterKey]Side
 	nexusChangers    map[string]*Changer
+	gauntletRosters  map[rosterKey]Side
 	pvp              *pvpTables
 	statBudget       *statBudget
 }
@@ -61,6 +63,7 @@ func Load(read func(name string) ([]byte, error)) (*Data, error) {
 		{CampaignRostersFile, func(b []byte) (err error) { d.campaignRosters, err = loadRosters(b); return }},
 		{NexusRostersFile, func(b []byte) (err error) { d.nexusRosters, err = loadRosters(b); return }},
 		{NexusGameChangersFile, func(b []byte) (err error) { d.nexusChangers, err = loadNexusChangers(b); return }},
+		{GauntletRostersFile, func(b []byte) (err error) { d.gauntletRosters, err = loadRosters(b); return }},
 		{PvpRulesFile, func(b []byte) (err error) {
 			if d.pvp, err = loadPvpTables(b, d.characters); err != nil {
 				return err
@@ -127,8 +130,13 @@ func loadRosters(data []byte) (map[rosterKey]Side, error) {
 				if cell == nil {
 					continue
 				}
+				gear, err := wornSlots(cell.Gear)
+				if err != nil {
+					return nil, fmt.Errorf("rosters: %s step %d %s: %w", campaign.Campaign, node.Step, cell.ID, err)
+				}
 				roster.Units = append(roster.Units, Unit{
 					Slot: slot, ID: cell.ID, Tier: ParseTier(cell.Tier).String(), Level: cellLevel(cell.Level),
+					Ascended: cell.Ascended && gear != nil, Gear: gear,
 				})
 			}
 			rosters[rosterKey{campaign.Campaign, node.Step}] = roster
@@ -208,6 +216,11 @@ func (d *Data) NexusRoster(difficulty string, step int) (Side, bool) {
 	return roster, ok
 }
 
+func (d *Data) GauntletRoster(mapID string, step int) (Side, bool) {
+	roster, ok := d.gauntletRosters[rosterKey{mapID, step}]
+	return roster, ok
+}
+
 func (d *Data) NexusChanger(event string) *Changer {
 	return d.nexusChangers[event]
 }
@@ -215,6 +228,11 @@ func (d *Data) NexusChanger(event string) *Changer {
 func (d *Data) Knows(id string) bool {
 	_, ok := d.characters[id]
 	return ok
+}
+
+func (d *Data) FitsSlot(id string, slot int) bool {
+	c, ok := d.characters[id]
+	return ok && c.fitsSlot(slot)
 }
 
 func (d *Data) HasPrestigeGearSlot(id string) bool {
@@ -226,3 +244,4 @@ func (d *Data) RuneKnown(id string) bool {
 	_, ok := d.runesByID[id]
 	return ok
 }
+

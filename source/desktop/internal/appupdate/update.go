@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-const Current = "1.3.0"
+const Current = "1.4.0"
 const Base = "https://raw.githubusercontent.com/therealwillymints-sketch/hoda-battle-lab/main/"
 const maxPayload = 40 << 20
 

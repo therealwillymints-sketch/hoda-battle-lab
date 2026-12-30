@@ -20,7 +20,7 @@ func counterKey(r Snapshot) string {
 	}{r.Version, c.B, c.Pool, c.Copies, c.Duplicates, c.Distinct, c.Buff, c.PowerPct, c.HealthPct}
 	cfg.Pool = slices.Clone(cfg.Pool)
 	slices.Sort(cfg.Pool)
-	b, _ := json.Marshal(cfg)
+	b, _ := json.Marshal(struct { Base any; GearA,GearB Loadout; StarsA,StarsB Stars; AutoA,AutoB,AttackOnly bool }{cfg,c.GearA,c.GearB,c.StarsA,c.StarsB,c.AutoA,c.AutoB,c.AttackOnly})
 	return string(b)
 }
 

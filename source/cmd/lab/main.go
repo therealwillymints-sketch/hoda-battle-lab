@@ -25,6 +25,7 @@ var assets embed.FS
 
 type Snapshot struct {
 	Status, Version, Error, Time string
+ EngineRevision string
 	Config                       Config
 	Done                         int
 	Rows                         []Result
@@ -33,6 +34,7 @@ type Snapshot struct {
 }
 type Saved struct {
 	Version string
+ EngineRevision string
 	Run     *Search
 	Elapsed float64
 }
@@ -42,6 +44,7 @@ type Record struct {
 }
 
 var mu sync.Mutex
+var matrixRunning bool
 var home, version, status, problem string
 var engine *Engine
 var current *Search
@@ -94,17 +97,20 @@ func loadActive() error {
 	status = "idle"
 	problem = ""
 	var cp Saved
-	if err = readFile("checkpoint.json", &cp); err == nil && cp.Version == v && cp.Run != nil && cp.Run.Done < cp.Run.Config.Battles {
+	if err = readFile("checkpoint.json", &cp); err == nil && cp.Version == v && cp.EngineRevision == "1.4.0" && cp.Run != nil && cp.Run.Done < cp.Run.Config.Battles {
 		if _, err = NewSearch(cp.Run.Config, e.Cards); err == nil {
 			current = cp.Run
 			elapsed = cp.Elapsed
 			status = "paused"
 		}
 	}
-	return nil
+	if err == nil && cp.Run != nil && cp.EngineRevision!="1.4.0" {
+ if e:=os.Rename(filepath.Join(home,"checkpoint.json"),filepath.Join(home,"checkpoint-legacy-"+time.Now().Format("20060102-150405")+".json"));e!=nil{return e}
+ }
+ return nil
 }
 func snapshot() Snapshot {
-	v := Snapshot{Status: status, Error: problem, Version: version, Elapsed: elapsed, Time: time.Now().Format(time.RFC3339), Rows: []Result{}}
+	v := Snapshot{Status: status, EngineRevision:"1.4.0", Error: problem, Version: version, Elapsed: elapsed, Time: time.Now().Format(time.RFC3339), Rows: []Result{}}
 	if current != nil {
 		v.Done = current.Done
 		v.Config = current.Config
@@ -202,7 +208,7 @@ func remapRecords(records []Record) []Snapshot {
 	}
 	return out
 }
-func save() error { return writeFile("checkpoint.json", Saved{version, current, elapsed}) }
+func save() error { return writeFile("checkpoint.json", Saved{version,"1.4.0", current, elapsed}) }
 func work(id uint64) {
 	last := time.Now()
 	for {
@@ -250,11 +256,22 @@ func action(w http.ResponseWriter, r *http.Request) (any, error) {
 		}
 		return json.RawMessage(b), nil
 	}
-	mu.Lock()
-	defer mu.Unlock()
-	switch path {
+	if path=="matrix" {
+ if r.Method!="POST"{return nil,fmt.Errorf("POST required")}
+ var req MatrixRequest
+ if err:=json.NewDecoder(http.MaxBytesReader(w,r.Body,1<<20)).Decode(&req);err!=nil{return nil,err}
+ mu.Lock()
+ if status=="running"||status=="paused"||matrixRunning {mu.Unlock();return nil,fmt.Errorf("finish active simulation first")}
+ matrixRunning=true; e:=engine;mu.Unlock()
+ defer func(){mu.Lock();matrixRunning=false;mu.Unlock()}()
+ return e.matrix(r.Context(),req)
+ }
+ mu.Lock()
+ defer mu.Unlock()
+ if matrixRunning && r.Method=="POST" {return nil,fmt.Errorf("matrix in progress")}
+ switch path {
 	case "catalog":
-		return map[string]any{"Cards": engine.Cards, "Version": version, "CPUs": runtime.NumCPU()}, nil
+		return map[string]any{"Cards": engine.Cards, "Version": version, "CPUs": runtime.NumCPU(), "Gear":engine.gear}, nil
 	case "state":
 		return snapshot(), nil
 	case "history":
@@ -291,7 +308,7 @@ func action(w http.ResponseWriter, r *http.Request) (any, error) {
 		if c.Battles > 2000000000 || c.Workers > 128 || c.Rounds > 100 || c.PowerPct < -99 || c.HealthPct < -99 || c.PowerPct > 10000 || c.HealthPct > 10000 || c.HP > 1000000000000 || c.Power > 1000000000 {
 			return nil, fmt.Errorf("Settings outside supported limits")
 		}
-		run, err := NewSearch(c, engine.Cards)
+		if err := engine.validateConfig(c); err != nil {return nil,err}; run, err := NewSearch(c, engine.Cards)
 		if err != nil {
 			return nil, err
 		}
@@ -454,7 +471,7 @@ func main() {
 		mu.Unlock()
 		server.Close()
 	}()
-	fmt.Printf("HoDA Simulation Lab 1.3  •  %d heroes  •  %s\n", len(engine.Cards), version)
+	fmt.Printf("HoDA Simulation Lab 1.4  •  %d heroes  •  %s\n", len(engine.Cards), version)
 	fmt.Printf("HODA_READY %s\n", url)
 	if runtime.GOOS == "windows" && len(os.Args) > 1 && os.Args[1] == "--browser" && os.Getenv("HODA_SILENT") == "" {
 		exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", url).Start()

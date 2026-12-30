@@ -18,6 +18,9 @@ type Engine struct {
 	bosses  []battle.Combatant
 	groups  map[string]bool
 	presets []Team
+ gear []GearItem
+ gearByID map[string]GearItem
+ auto [][][]string
 }
 
 type labDefinition struct {
@@ -26,6 +29,10 @@ type labDefinition struct {
 	Tier                      string `json:"max_tier"`
 	Giant                     bool
 	Groups                    []string
+ Speed string
+ Specialties []string
+ GearSlots int `json:"gear_slots"`
+ Prestige bool `json:"has_prestige_slot"`
 	Ability                   struct{ Text string }
 	Rune                      string `json:"equipped_rune_text"`
 }
@@ -37,12 +44,11 @@ func LoadEngine(dir string) (e *Engine, err error) {
 			err = fmt.Errorf("invalid game files: %v", p)
 		}
 	}()
-	read := func(name string) ([]byte, error) { return os.ReadFile(filepath.Join(dir, name)) }
+	read := func(name string) ([]byte, error) { b,er:=os.ReadFile(filepath.Join(dir,name)); if os.IsNotExist(er) && name==battle.GauntletRostersFile {return []byte(`{"campaigns":[]}`),nil};return b,er }
 	data, err := battle.Load(read)
 	if err != nil {
 		return nil, err
 	}
-	data.LabNativeProfiles()
 	e = &Engine{data: data, groups: make(map[string]bool)}
 	var pool struct{ Heroes []labDefinition }
 	var base, extra struct{ Characters []labDefinition }
@@ -105,7 +111,7 @@ func LoadEngine(dir string) (e *Engine, err error) {
 		for _, g := range h.Groups {
 			e.groups[g] = true
 		}
-		e.Cards = append(e.Cards, Card{ID: h.ID, Name: h.Name, Rarity: firstRarity(h.Original, detail.Original, h.Rarity), Faction: h.Faction, Ability: ability, Giant: h.Giant, Groups: h.Groups})
+		e.Cards = append(e.Cards, Card{ID: h.ID, Name: h.Name, Rarity: firstRarity(h.Original, detail.Original, h.Rarity), Faction: h.Faction, Ability: ability, Giant: h.Giant, Groups: h.Groups, Speed:detail.Speed, Specialties:detail.Specialties, GearSlots:min(5,detail.GearSlots+boolInt(detail.Prestige))})
 	}
 	var presets [][5]string
 	raw, _ := assets.ReadFile("presets.json")
@@ -131,7 +137,7 @@ func LoadEngine(dir string) (e *Engine, err error) {
 			e.presets = append(e.presets, t)
 		}
 	}
-	return e, nil
+	if err := e.loadGear(read); err != nil { return nil, err }; return e, nil
 }
 func firstRarity(values ...string) string {
 	for _, v := range values {
@@ -152,7 +158,7 @@ func (e *Engine) lineup(team Team) ([5]battle.Combatant, error) {
 	return squad, nil
 }
 func (e *Engine) Fight(c Config, a, b Team, seed uint32) (win bool, damage int, rounds int, err error) {
-	p, err := e.lineup(a)
+	p, err := e.configuredLineup(a,c.GearA,c.StarsA,c.AutoA,0)
 	if err != nil {
 		return false, 0, 0, err
 	}
@@ -169,7 +175,7 @@ func (e *Engine) Fight(c Config, a, b Team, seed uint32) (win bool, damage int, 
 		q[slot] = e.bosses[c.Boss]
 		boss = &battle.LabBoss{Power: c.Power, Health: c.HP, Target: c.Target, Rounds: c.Rounds, Immune: c.Immune}
 	} else {
-		q, err = e.lineup(b)
+		q, err = e.configuredLineup(b,c.GearB,c.StarsB,c.AutoB,0)
 		if err != nil {
 			return false, 0, 0, err
 		}
@@ -189,3 +195,5 @@ func (e *Engine) Fight(c Config, a, b Team, seed uint32) (win bool, damage int, 
 	win, rounds, damage, err = e.data.LabFight(p, q, seed, event, boss)
 	return
 }
+
+func boolInt(v bool) int {if v{return 1};return 0}

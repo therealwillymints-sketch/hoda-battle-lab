@@ -157,6 +157,7 @@ type Search struct {
 type searchTally struct {
 	Battles, Wins, Attack, Defense int
 	Damage, WinRounds              int64
+ AttackTrials, DefenseTrials int
 }
 type searchOutcome struct {
 	win, reverse        bool
@@ -256,13 +257,13 @@ func NewSearch(c Config, cards []Card) (*Search, error) {
 	return s, nil
 }
 
-func searchRank(teams []Team, stats []searchTally, distinct, boss bool) []Result {
+func searchRank(teams []Team, stats []searchTally, distinct, boss bool, attack ...bool) []Result {
 	rows := make([]Result, 0, len(stats))
 	for i, t := range stats {
 		if t.Battles == 0 {
 			continue
 		}
-		rows = append(rows, Result{Team: teams[i], Battles: t.Battles, Wins: t.Wins, Attack: t.Attack, Defense: t.Defense, Damage: float64(t.Damage) / float64(t.Battles), Rounds: float64(t.WinRounds) / float64(max(1, t.Wins))})
+		rows = append(rows, Result{Team: teams[i], Battles: t.Battles, Wins: t.Wins, Attack: t.Attack, Defense: t.Defense, AttackTrials:t.AttackTrials, DefenseTrials:t.DefenseTrials, Damage: float64(t.Damage) / float64(t.Battles), Rounds: float64(t.WinRounds) / float64(max(1, t.Wins))})
 	}
 	slices.SortStableFunc(rows, func(a, b Result) int {
 		x, y := float64(a.Wins)/float64(a.Battles), float64(b.Wins)/float64(b.Battles)
@@ -288,7 +289,8 @@ func searchRank(teams []Team, stats []searchTally, distinct, boss bool) []Result
 		}
 		return b.Battles - a.Battles
 	})
-	if distinct {
+	if len(attack)>0 && attack[0] && !boss {sortAttack(rows)}
+ if distinct {
 		used := map[int]bool{}
 		var filtered []Result
 		for _, row := range rows {
@@ -358,7 +360,7 @@ func (s *Search) Step(e *Engine) error {
 			if left := split - s.Done - batch; left > 0 && left < 512 {
 				batch = (batch + left) / 4 * 2
 			}
-			size := min(32, max(1, batch/12))
+			size := min(48, max(1, batch/24))
 			teams = nil
 			parents := make([]Team, 0, 10)
 			for _, row := range s.Rows[:min(len(s.Rows), min(10, size))] {
@@ -450,7 +452,9 @@ func (s *Search) Step(e *Engine) error {
 		if reverse {
 			a, b = b, a
 		}
-		win, damage, rounds, err := e.Fight(c, a, b, seed)
+  cfg := c
+  if reverse { cfg.GearA,cfg.GearB = c.GearB,c.GearA; cfg.StarsA,cfg.StarsB = c.StarsB,c.StarsA; cfg.AutoA,cfg.AutoB=c.AutoB,c.AutoA }
+		win, damage, rounds, err := e.Fight(cfg, a, b, seed)
 		if err != nil {
 			return err
 		}
@@ -463,6 +467,7 @@ func (s *Search) Step(e *Engine) error {
 	for _, v := range outcomes {
 		t := &tally[v.idx]
 		t.Battles++
+ if v.reverse { t.DefenseTrials++ } else { t.AttackTrials++ }
 		t.Damage += int64(v.damage)
 		if v.win {
 			t.Wins++
@@ -478,7 +483,7 @@ func (s *Search) Step(e *Engine) error {
 	s.Finalists = teams
 	s.Opponents = panel
 	s.Reranking = rerank
-	s.Rows = searchRank(teams, tally, evolving && c.Distinct, boss)
+	s.Rows = searchRank(teams, tally, evolving && c.Distinct, boss,c.AttackOnly)
 	s.Done += batch
 	return nil
 }
